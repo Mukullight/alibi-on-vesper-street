@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alysa Liu on Black Ice</title>
+<meta name="description" content="An unofficial black-and-white scroll about Alysa Liu, made only of real photographs: cut out, printed in dots and set loose on black ice.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,500;0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#000;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#000;color:#fff;font:500 1rem/1.5 "Libre Franklin","Franklin Gothic Medium",Arial,sans-serif;overflow-x:clip}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:#fff;color:#000;padding:.7em 1em;font-weight:700}
+.skip:focus{top:12px}
+
+#film{position:relative;height:1880vh}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000;--safe:0px;--safe:calc(100lvh - 100svh)}
+#stage>div,#stage>canvas{position:absolute;inset:0}
+#stage canvas{width:100%;height:100%;pointer-events:none}
+#stage img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;visibility:hidden;pointer-events:none;user-select:none;-webkit-user-select:none}
+#mirror,#world,#beams,#front,#flash{isolation:isolate}
+#mirror{opacity:.2}
+#beams{perspective:900px;overflow:hidden}
+#beams img,#flash img{left:50%;top:50%;transform-origin:50% 50%}
+#flash{overflow:hidden;display:none}
+#sheet{display:none;background:#fff;will-change:transform}
+
+/* captions: strips snipped out of a newspaper and stuck down crooked */
+.say{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;max-width:min(88vw,36rem);color:#000;pointer-events:none}
+.say>*{background:#fff;padding:.36em .7em .42em;font-size:clamp(.94rem,.62rem + .62vw,1.2rem);line-height:1.25;font-weight:700;opacity:0;transform:translateY(14px) rotate(3deg) scale(1.08);transition:opacity .16s steps(2),transform .28s steps(4)}
+.say>:nth-child(4n+1){clip-path:polygon(0 6%,99.2% 0,100% 93%,.6% 100%);--r:-1.1deg}
+.say>:nth-child(4n+2){clip-path:polygon(.7% 0,100% 5%,98.8% 100%,0 95%);--r:.7deg;margin-left:.9rem;transition-delay:.09s}
+.say>:nth-child(4n+3){clip-path:polygon(0 0,99% 4%,100% 100%,.9% 94%);--r:-.5deg;margin-left:.3rem;transition-delay:.18s}
+.say>:nth-child(4n+4){clip-path:polygon(.4% 5%,100% 0,99.3% 95%,0 100%);--r:.9deg;margin-left:1.2rem;transition-delay:.27s}
+.say.on>*{opacity:1;transform:rotate(var(--r))}
+.say h2{font-size:clamp(1.3rem,.7rem + 1.5vw,2.1rem);font-weight:900;line-height:1.08}
+.say q{font-style:italic}
+.say small{font-size:clamp(.82rem,.62rem + .36vw,.98rem);font-weight:500}
+@media (hover:none) and (pointer:coarse){.keys{display:none}}
+.say[data-at^=l]{left:max(20px,4vw)}
+.say[data-at^=r]{left:auto;right:max(20px,4vw);align-items:flex-end}
+.say[data-at$=b]{top:auto;bottom:calc(var(--safe) + max(20px,4.5vh))}
+.say[data-at$=t]{top:max(20px,6vh)}
+@media (max-aspect-ratio:95/100){.say[data-at]{left:16px;right:16px;top:auto;bottom:calc(var(--safe) + 22px);align-items:flex-start;max-width:none}}
+
+#credits{background:#fff;color:#000;padding:clamp(3rem,9vh,7rem) max(20px,4vw) 3rem}
+#credits a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+#credits a:hover{background:#000;color:#fff;text-decoration-color:transparent}
+a:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.lede{max-width:42rem}
+.lede h2{font-size:clamp(2.4rem,1.4rem + 4vw,4.6rem);font-weight:900;line-height:1;letter-spacing:-.02em;margin-bottom:.45em}
+.lede p+p{margin-top:.8em}
+#credits h3{font-size:1.35rem;font-weight:900;line-height:1.2;margin:clamp(3rem,8vh,5rem) 0 1.6rem}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2.2rem 1.1rem}
+.sheet figure{display:flex;flex-direction:column;min-width:0}
+.sheet .wide{grid-column:span 2}.sheet .all{grid-column:1/-1}
+.sheet img{display:block;width:100%;height:170px;object-fit:contain;object-position:0 100%}
+.sheet .all img{height:auto}
+.sheet figcaption{border-top:2px solid #000;margin-top:.55rem;padding-top:.5rem;font-size:.86rem;line-height:1.45;overflow-wrap:anywhere}
+.sheet figcaption a:first-child{text-wrap:balance}
+@media (max-width:600px){.sheet{gap:1.6rem 1rem}.sheet img{height:130px}}
+.end{margin-top:clamp(3rem,8vh,5rem)}
+</style>
+<noscript><style>#film,#stage{height:auto}#stage{position:static;padding:2rem 0}#stage #say,#stage .say{position:static;margin:0 0 1.6rem;padding:0 20px}.say>*{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#credits">Skip to the photo credits</a>
+<main>
+<section id="film" aria-label="Alysa Liu, a scroll in cut paper">
+<h1 class="vh">Alysa Liu on Black Ice</h1>
+<div id="stage">
+  <div id="mirror" aria-hidden="true"></div>
+  <div id="beams" aria-hidden="true"></div>
+  <canvas id="ice" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+  <div id="world"></div>
+  <canvas id="air" aria-hidden="true"></canvas>
+  <div id="say">
+    <div class="say" data-on="-1,.75" data-at="rb"><p>Real photographs, cut out and set loose on ice.</p><small>An unofficial fan page. Scroll<span class="keys">, or use the arrow keys</span>.</small></div>
+    <div class="say" data-on="1.9,3" data-at="lb"><h2>Short program</h2><p><q>Promise,</q> Laufey</p><small>Skate America, 15 November 2025</small></div>
+    <div class="say" data-on="3.25,3.95" data-at="lt"><small>Skate Canada, 25 October 2024</small></div>
+    <div class="say" data-on="4.05,4.75" data-at="rt"><small>Same program, Milan, 6 February 2026</small></div>
+    <div class="say" data-on="6,7.7" data-at="lb"><h2>Free skate</h2><p><q>MacArthur Park Suite,</q> Donna Summer</p><small>Skate America, 16 November 2025</small></div>
+    <div class="say" data-on="9.5,10.45" data-at="lb"><h2>Sesame</h2><p>Black cat. <q>Like, super shy. Not social.</q></p><small>A stand-in, not her own cat</small></div>
+    <div class="say" data-on="10.9,12" data-at="rt"><h2>Chia</h2><p>Tabby. <q>She’s a very curious cat.</q></p><small>Two more stand-ins</small></div>
+    <div class="say" data-on="12.9,14.1" data-at="rt"><h2>Oakland, California</h2><p><q>It’s its own soul.</q></p><small>Raised here. First skated here, at five.</small></div>
+    <div class="say" data-on="14.5,15.02" data-at="rt"><small>Practice in Milan, 17 February 2026</small></div>
+    <div class="say" data-on="15.25,16.35" data-at="lb"><h2>Olympic champion</h2><p>Milan, 19 February 2026</p><small>226.79 points. The first American woman to win it since 2002.</small></div>
+  </div>
+  <div id="sheet" aria-hidden="true"></div>
+  <div id="front"></div>
+</div>
+</section>
+<section id="credits">
+<div class="lede"><h2>Photo credits</h2>
+<p>Every picture here began as a photograph on Wikimedia Commons. Each was cut out, turned black and white and printed as dots. Some also fill the letters.</p>
+<p>The cats are stand-ins: no free photograph of the real Sesame and Chia turned up. What Alysa Liu says about them and about Oakland is from <a href="https://www.interviewmagazine.com/culture/alysa-liu-olympics-ice-skating-cats-thrifting-celebrity" target="_blank" rel="noopener">Interview Magazine</a>, 23 April 2026.</p>
+<p>This is an unofficial fan page. It is not connected with Alysa Liu, any skating body or the photographers.</p></div>
+<h3>Alysa Liu</h3>
+<div class="sheet">
+<figure><img src="cut/p0.webp" width="508" height="1078" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Short_Program_00.jpg" target="_blank" rel="noopener">Skate America short program&nbsp;1</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/p1.webp" width="802" height="1172" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Short_Program_01.jpg" target="_blank" rel="noopener">Skate America short program&nbsp;2</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/p2.webp" width="736" height="1330" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Short_Program_02.jpg" target="_blank" rel="noopener">Skate America short program&nbsp;3</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/p3.webp" width="468" height="1075" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Short_Program_03.jpg" target="_blank" rel="noopener">Skate America short program&nbsp;4</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/p4.webp" width="481" height="1079" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Short_Program_04.jpg" target="_blank" rel="noopener">Skate America short program&nbsp;5</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/jump.webp" width="472" height="1067" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:2024_Skate_Canada_%E2%80%93_Liu_%E2%80%93_short_program_01.jpg" target="_blank" rel="noopener">Skate Canada short program</a><br>SpiritedMichelle<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="cut/glide.webp" width="997" height="1078" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_of_United_States_at_the_2026_Winter_Olympics_by_YantsImages.jpg" target="_blank" rel="noopener">Milan short program</a><br>YantsImages<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="cut/g0.webp" width="307" height="1078" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_00.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;1</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/g1.webp" width="550" height="1068" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_01.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;2</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/g2.webp" width="785" height="1193" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_02.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;3</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/g3.webp" width="396" height="1035" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_03.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;4</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/g4.webp" width="456" height="1098" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_04.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;5</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/g5.webp" width="660" height="780" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_05.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;6</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/g6.webp" width="411" height="1351" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_06.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;7</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/g7.webp" width="460" height="1077" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_2025_Skate_America_Free_Skate_07.jpg" target="_blank" rel="noopener">Skate America free skate&nbsp;8</a><br>FloweringDagwood<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<figure><img src="cut/prac.webp" width="743" height="1022" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_Liu_during_a_practice_session_at_the_2026_Winter_Olympics.jpg" target="_blank" rel="noopener">Milan practice</a><br>Andrew (aschutz57 on Flickr)<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="cut/ring.webp" width="1197" height="1195" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_LIU_of_United_States_at_the_2026_Winter_Olympics_by_YantsImages_01.jpg" target="_blank" rel="noopener">Milan free skate</a><br>YantsImages<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure class="wide"><img src="cut/flag.webp" width="1886" height="1114" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_LIUAsatur_Yesayants_-_YantsImages_7269.jpg" target="_blank" rel="noopener">Milan medal ceremony&nbsp;1</a><br>YantsImages<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure class="wide"><img src="cut/tongue.webp" width="1582" height="1165" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Alysa_LIUAsatur_Yesayants_-_YantsImages_7289.jpg" target="_blank" rel="noopener">Milan medal ceremony&nbsp;2</a><br>YantsImages<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="cut/bite.webp" width="1675" height="1315" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gold_medalist_Alysa_LIU_at_the_2026_Winter_Olympics_in_Milan_Yesayants_-_YantsImages_8373.jpg" target="_blank" rel="noopener">Milan medal ceremony&nbsp;3</a><br>YantsImages<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<h3>The stand-in cats</h3>
+<div class="sheet">
+<figure><img src="cut/sesame.webp" width="589" height="848" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Black_cat_over_the_fence_2025-06-22.jpg" target="_blank" rel="noopener">Black cat over the fence</a><br>Andy Li<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+<figure><img src="cut/abc-s4.webp" width="425" height="483" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Black_cat_curled_up_on_a_sofa_in_Newcastle_upon_Tyne,_UK.jpg" target="_blank" rel="noopener">Black cat on a sofa</a><br>Salwa Farwaneh Dameh<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+<figure><img src="cut/chiapaw.webp" width="684" height="1020" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Patterned_Tabby_Cat_Standing.jpg" target="_blank" rel="noopener">Security, standing up</a><br>Panini!<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+<figure><img src="cut/chiaself.webp" width="913" height="1253" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Red_tabby_cat_taking_selfie.jpg" target="_blank" rel="noopener">Jax, taking a selfie</a><br>Roc0ast3r<br>Public domain</figcaption></figure>
+</div>
+<h3>Rinks and skates</h3>
+<div class="sheet">
+<figure class="wide"><img src="cut/roof.webp" width="2140" height="806" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Luxembourg_city_ice_rink_in_Kockelscheuer,_interior,_2026_2.jpg" target="_blank" rel="noopener">Luxembourg city ice rink</a><br>Bdx<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+<figure class="wide"><img src="cut/rink.webp" width="1658" height="926" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Thrashers_zamboni.jpg" target="_blank" rel="noopener">Rink at a Thrashers game</a><br>CillanXC<br>Public domain</figcaption></figure>
+<figure class="wide"><img src="cut/boards.webp" width="1843" height="444" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Snoopy%27s_Home_Ice_inside.jpg" target="_blank" rel="noopener">Snoopy’s Home Ice</a><br>Koavf<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+<figure class="wide"><img src="cut/zam.webp" width="1224" height="887" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Patent_Case_File_No._2,642,679,_Ice_Rink_Resurfacing_Machine,_Inventor_Frank_J._Zamboni_-_NARA_-_117724382_(page_87).jpg" target="_blank" rel="noopener">Frank Zamboni’s patent file</a><br>National Archives<br>Public domain</figcaption></figure>
+<figure><img src="cut/skates.webp" width="671" height="665" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Figure-skates-1.jpg" target="_blank" rel="noopener">Figure skates</a><br>Dr.frog<br>Public domain</figcaption></figure>
+</div>
+<h3>Mirror balls</h3>
+<div class="sheet">
+<figure><img src="cut/ball.webp" width="786" height="787" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Boule_disco.jpg" target="_blank" rel="noopener">Mirror ball</a><br>KoS<br>Public domain</figcaption></figure>
+<figure><img src="cut/ball2.webp" width="442" height="442" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Mirrored_Disco_Ball_with_Light_and_Motor.jpg" target="_blank" rel="noopener">Mirror ball with a motor</a><br>Catboy69<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+<figure><img src="cut/abc-m0.webp" width="321" height="364" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Moscow,_lost_and_found_disco_ball,_July_2026_01.jpg" target="_blank" rel="noopener">Lost disco ball 1</a> and <a href="https://commons.wikimedia.org/wiki/File:Moscow,_lost_and_found_disco_ball,_July_2026_03.jpg" target="_blank" rel="noopener">2</a><br>Retired electrician<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+</div>
+<h3>Oakland</h3>
+<div class="sheet">
+<figure><img src="cut/tribune.webp" width="589" height="1303" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:USA-Oakland-Tribune_Building_and_Tower-13.jpg" target="_blank" rel="noopener">Tribune Tower</a><br>Eugene Zelenko<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="cut/hall.webp" width="792" height="1227" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Oakland_City_Hall_1917.jpg" target="_blank" rel="noopener">City Hall</a><br>Oakland Chamber of Commerce<br>Public domain</figcaption></figure>
+<figure><img src="cut/fox.webp" width="192" height="986" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Fox-oakland-theatre-uptown-oakland.jpg" target="_blank" rel="noopener">Fox Oakland Theatre</a><br>Tandonva<br><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></figcaption></figure>
+<figure class="wide"><img src="cut/crane.webp" width="1803" height="769" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Container_crane_at_the_Oakland_Seaport.jpg" target="_blank" rel="noopener">Port of Oakland crane</a><br>Cullen328 (Jim Heaphy)<br><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="cut/abc-o0.webp" width="381" height="521" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Container_facility_at_harbor,_Oakland,_California_LCCN2011634734.tif" target="_blank" rel="noopener">Containers at the harbor</a><br>Carol M. Highsmith, Library of Congress<br>Public domain</figcaption></figure>
+<figure><img src="cut/heron.webp" width="289" height="494" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Black-Crowned_Night_Heron_Bear_River_MBR_(52103080478).jpg" target="_blank" rel="noopener">Black-crowned night heron</a><br>Sandra Uecker, U.S. Fish and Wildlife Service<br>Public domain</figcaption></figure>
+<figure class="all"><img src="cut/skyline.webp" width="4148" height="340" alt="" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:OaklandSkyline3.jpg" target="_blank" rel="noopener">Skyline from Lake Merritt</a><br>JananaBanana<br>Public domain</figcaption></figure>
+</div>
+<p class="end">Cut-outs from CC BY-SA 4.0 photographs are shared under CC BY-SA 4.0 as well. <a href="#">Back to the start</a></p>
+</section>
+</main>
+<script>
+(()=>{
+'use strict';
+/* ------------------------------------------------------------------ paper theatre
+   Every picture is a photograph that was cut out and printed in black dots before it got here.
+   One beat = one screen of scrolling. Everything below is a function of the beat `t`, so it runs backwards too. */
+const SIZE={"abc-c0":[385,566],"abc-c1":[405,565],"abc-c2":[184,560],"abc-c3":[418,557],"abc-g0":[413,568],"abc-g1":[432,559],"abc-g2":[384,555],"abc-g3":[409,544],"abc-m0":[321,364],"abc-m1":[277,370],"abc-m10":[270,369],"abc-m11":[278,359],"abc-m12":[276,358],"abc-m2":[256,360],"abc-m3":[277,363],"abc-m4":[269,367],"abc-m5":[269,360],"abc-m6":[274,363],"abc-m7":[266,369],"abc-m8":[269,370],"abc-m9":[259,363],"abc-o0":[381,521],"abc-o1":[378,523],"abc-o2":[392,518],"abc-o3":[348,525],"abc-o4":[388,517],"abc-o5":[377,518],"abc-o6":[375,516],"abc-p0":[310,430],"abc-p1":[320,440],"abc-p2":[324,441],"abc-p3":[370,438],"abc-p4":[146,434],"abc-p5":[304,446],"abc-p6":[306,431],"abc-s0":[329,475],"abc-s1":[317,489],"abc-s2":[319,480],"abc-s3":[357,487],"abc-s4":[425,483],"abc-s5":[325,472],"abc-t0":[456,610],"abc-t1":[419,589],"abc-t2":[437,609],"abc-t3":[416,607],"abc-t4":[443,609],"abc-t5":[425,606],"abc-t6":[179,583],"abc-t7":[431,602],"ball":[786,787],"ball2":[442,442],"bite":[1675,1315],"boards":[1843,444],"chiapaw":[684,1020],"chiaself":[913,1253],"crane":[1803,769],"flag":[1886,1114],"fox":[192,986],"g0":[307,1078,0.45,0.992],"g1":[550,1068,0.507,0.992],"g2":[785,1193,0.416,0.992],"g3":[396,1035,0.385,0.991],"g4":[456,1098,0.69,0.992],"g5":[660,780,0.55,0.988],"g6":[411,1351,0.31,0.993],"g7":[460,1077,0.212,0.992],"glide":[997,1078,0.79,0.992],"hall":[792,1227],"heron":[289,494,0.5,0.982],"jump":[472,1067,0.6,0.992],"lights":[1900,1267],"p0":[508,1078,0.74,0.992],"p1":[802,1172,0.125,0.992],"p2":[736,1330,0.565,0.993],"p3":[468,1075,0.82,0.992],"p4":[481,1079,0.79,0.992],"prac":[743,1022,0.921,0.991],"ring":[1197,1195],"rink":[1658,926],"roof":[2140,806],"sesame":[589,848],"skates":[671,665,0.416,0.986],"skyline":[4148,340],"tongue":[1582,1165],"tribune":[589,1303],"zam":[1224,887,0.42,0.985]};                                       // width, height (px) and, for skaters, where the blade meets the ice
+const $=s=>document.querySelector(s);
+const film=$('#film'),stage=$('#stage'),world=$('#world'),mirror=$('#mirror'),beams=$('#beams'),flash=$('#flash'),sheet=$('#sheet'),front=$('#front');
+const g=$('#ice').getContext('2d'),a=$('#air').getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,lo=0,hi=1)=>v<lo?lo:v>hi?hi:v, mix=(p,q,k)=>p+(q-p)*k, seg=(t,p,q)=>clamp((t-p)/(q-p));
+const ease=k=>k*k*(3-2*k), out=k=>1-(1-k)**3, back=k=>1+2.6*(k-1)**3+1.6*(k-1)**2;
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+// a smooth line through [beat, value, value …] that never overshoots its keys
+const curve=K=>t=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+  const A=K[i],B=K[i+1],P=K[i-1],N=K[i+2],h=B[0]-A[0],u=clamp((t-A[0])/h),v=1-u,soft=(p,q)=>p*q<=0?0:2*p*q/(p+q);
+  return A.slice(1).map((_,j)=>{j++;const d=(B[j]-A[j])/h,m0=P?soft((A[j]-P[j])/(A[0]-P[0]),d):d,m1=N?soft(d,(N[j]-B[j])/(N[0]-B[0])):d;
+    return (1+2*u)*v*v*A[j]+u*v*v*h*m0+u*u*(3-2*u)*B[j]-u*u*v*h*m1})};
+
+/* the stage is measured in units: 1000 tall on a wide screen, 640 across on a phone */
+let vw=1,vh=1,U=1,W=1778,H=1000,B=1778,tall=false,hy=470,fx=1,now=0,tick=0,t=0;
+const EYE=410,cam={x:0,z:1,y:0};
+const px=(X,s)=>W/2+(X-cam.x)*fx*s*cam.z, py=(s,lift=0)=>hy+cam.y+(EYE-lift)*s*cam.z;   // the ice in perspective: s is nearness
+const L=(wide,narrow)=>tall?narrow:wide;
+
+const pic=(n,alt,to)=>{const e=new Image();e.decoding='sync';e.alt=alt||'';e.draggable=false;e.src='cut/'+n+'.webp';to.append(e);return e};
+let serial=0,making=null;const cuts=[];
+class Cut{
+  constructor(n,{mir=false,alt='',ax,ay,to=world}={}){const m=SIZE[n.replace(/-p$/,'')];this.w=m[0]/1.5;this.h=m[1]/1.5;this.ax=ax??m[2]??.5;this.ay=ay??m[3]??.99;
+    this.id=serial++;this.e=pic(n,alt,to);this.m=mir?pic(n,'',mirror):null;this.on=false;this.mon=false;cuts.push(this);making&&making.cuts.push(this)}
+  // pin the anchor point to (x,y) on the stage
+  put(x,y,k,{rot=0,sx=1,sy=1,z=0,my=null,ax=this.ax,ay=this.ay,still=false}={}){
+    if(!this.on){this.on=true;this.e.style.visibility='visible'}
+    const r=rot+(still?0:(rnd(this.id*7.3+tick)-.5)*.012),c=`translate3d(${(x*U).toFixed(2)}px,`,p=` translate(${-ax*100}%,${-ay*100}%)`;
+    this.e.style.transform=`${c}${(y*U).toFixed(2)}px,0) rotate(${r.toFixed(4)}rad) scale(${(k*sx).toFixed(4)},${(k*sy).toFixed(4)})${p}`;
+    if(this.m){const on=my!=null&&my<H+900;if(on!==this.mon){this.mon=on;this.m.style.visibility=on?'visible':'hidden'}
+      if(on)this.m.style.transform=`${c}${(my*U).toFixed(2)}px,0) rotate(${(-r).toFixed(4)}rad) scale(${(k*sx).toFixed(4)},${(-k*sy).toFixed(4)})${p}`}
+    if(z!==this.z){this.z=z;this.e.style.zIndex=z;if(this.m)this.m.style.zIndex=z}}
+  // stand it on the ice at world position X, nearness s
+  stand(X,s,{k=1,lift=0,...o}={}){this.put(px(X,s),py(s,lift),k*s*cam.z,{z:Math.round(s*100),my:py(s,-lift),...o})}
+  hide(){if(this.on||this.mon){this.on=this.mon=false;this.e.style.visibility='hidden';if(this.m)this.m.style.visibility='hidden'}}
+  dim(o){this.e.style.opacity=o;return this}
+  size(){this.e.style.width=this.w*U+'px';if(this.m)this.m.style.width=this.w*U+'px'}
+}
+class Word{
+  constructor(id,text,{from=0,tight=.93,...o}={}){this.l=[...text].map((c,i)=>new Cut('abc-'+id+(from+i),o));this.tight=tight;this.x=[];this.k=1}
+  // set the letters across `f` of the stage (or of a 1850-unit stage, on very wide screens); gap[i] leaves room before letter i, in letter heights
+  fit(f,gap={},most=9){const w=this.l.map(c=>c.w*this.tight),e=this.l[0].h;let sum=w.reduce((p,q)=>p+q,0);for(const i in gap)sum+=gap[i]*e;
+    const k=this.k=Math.min(most,f*B/sum);let x=-sum*k/2;this.x=w.map((v,i)=>{x+=(gap[i]||0)*e*k;const c=x+v*k/2;x+=v*k;return c});this.h=e*k;this.span=sum*k;return k}
+}
+const acts=[];
+const act=(from,to,build)=>{const A={from,to,cuts:[],live:false};making=A;A.draw=build(A);making=null;acts.push(A)};
+
+/* ------------------------------------------------------------------ the ice */
+const F=900,marks=[];                                    // old scratches: arcs on the floor, X and distance
+for(let i=0;i<1500;i++){const X=-1700+rnd(i)*19600,Z=430+rnd(i+.3)**1.7*2300,h=rnd(i+.5)*6.283,c=(rnd(i+.7)-.5)*.0052,n=9,len=(90+rnd(i+.9)*420)/n,p=[];let x=X,z=Z,q=h;
+  for(let j=0;j<=n;j++){p.push(x,F/Math.max(330,z));x+=Math.cos(q)*len;z+=Math.sin(q)*len;q+=c*len}marks.push({p,X,a:.12+rnd(i+.2)*.3,w:.5+rnd(i+.4)*.9})}
+const thread=(x,y0,y1)=>{g.beginPath();g.moveTo(x,y0);g.lineTo(x,y1);g.stroke()};
+class Trail{                                               // the line a blade has carved so far
+  constructor(path,from,to,skip=()=>false){this.from=from;this.d=.0125;this.n=Math.ceil((to-from)/this.d);this.X=[];this.s=[];this.skip=[];for(let i=0;i<=this.n;i++){const b=from+i*this.d,[X,s]=path(b);this.X.push(X);this.s.push(s);this.skip.push(skip(b))}}
+  draw(t){const end=clamp(Math.floor((t-this.from)/this.d),0,this.n);g.strokeStyle='#fff';g.lineCap='round';
+    for(let i=1;i<=end;i++){if(this.skip[i])continue;const s0=this.s[i-1],s1=this.s[i],x0=px(this.X[i-1],s0),x1=px(this.X[i],s1);if((x0<-30&&x1<-30)||(x0>W+30&&x1>W+30))continue;
+      const y0=py(s0),y1=py(s1),w=s1*s1;g.lineWidth=3.4*w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+      if(i%3==0){const r=rnd(i+this.from);g.lineWidth=1.1*w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(r-.5)*34*w,y1+(rnd(i+.5)-.2)*15*w);g.stroke()}}}
+}
+const trails=[],bursts=[];
+function drawIce(){
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,g.canvas.height);g.setTransform(g.k,0,0,g.k,0,0);
+  const fade=g.createLinearGradient(0,hy+cam.y+40,0,H);fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(1,'rgba(0,0,0,.8)');g.fillStyle=fade;g.fillRect(0,hy+cam.y+40,W,H);
+  g.strokeStyle='#fff';g.lineCap='butt';
+  for(const m of marks){if(Math.abs((m.X-cam.x)*fx)>W*1.9+700)continue;const p=m.p;let vis=false;g.beginPath();
+    for(let j=0;j<p.length;j+=2){const s=p[j+1],x=px(p[j],s),y=py(s);j?g.lineTo(x,y):g.moveTo(x,y);if(x>0&&x<W)vis=true}
+    if(vis){g.globalAlpha=m.a;g.lineWidth=m.w;g.stroke()}}
+  g.globalAlpha=1;
+}
+function drawAir(){
+  a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,a.canvas.width,a.canvas.height);a.setTransform(a.k,0,0,a.k,0,0);a.fillStyle='#fff';
+  for(const b of bursts){const u=(t-b.t)/b.d;if(u<=0||u>=1)continue;const x0=px(b.X,b.s),y0=py(b.s);
+    for(let i=0;i<b.n;i++){const r=rnd(i+b.t*9),q=rnd(i+.37+b.t),v=(.35+q)*b.p,x=x0+((r-.5)*1.7+b.dir)*v*u*620,y=y0-(rnd(i+.71)*1.25)*v*(u-u*u*1.25)*820,z=(2+q*7)*(1-u*.8);
+      if(y>y0+4)continue;a.save();a.translate(x,y);a.rotate(r*9+u*7);a.fillRect(-z,-z*.35,z*2,z*.7);a.restore()}}
+}
+
+/* ------------------------------------------------------------------ camera and skater */
+const END=18;
+const camera=x=>curve([[0,x,1,0],[.5,60,1,0],[1.2,900,1,0],[1.9,2150,1,0],[2.5,2500,1,0],[3.1,2950,1,0],[3.45,3400,1,170],[3.8,3720,1,0],[4.4,4200,1,0],[5,4700,1,0],[5.6,5250,1,0],[6.1,6150,1,0],[7,6480,1,0],[8,6470,1,0],[8.9,6480,1.05,0],[9.5,8950,1,0],[10.35,8990,1,0],[10.85,10500,1,0],[11.8,10560,1,0],[12.3,12600,1,0],[14,12640,1,0],[14.5,15200,1,0],[18,15260,1,0]]),CAMW=camera(0),CAMT=camera(-600),CAM=t=>(tall?CAMT:CAMW)(t);
+const PATH=curve([[0,-400,1],[.5,-60,1.08],[1,640,1.02],[1.6,1560,.86],[2.1,2130,.95],[2.6,2620,1.08],[3.1,3020,.95],[3.8,3740,.92],[4.3,4280,1.06],[4.7,4640,1],[5.05,4960,.9],[5.27,5300,.94],[5.5,5470,1],[5.8,5570,.98],[6.15,5900,.92],[6.5,6220,1.06],[6.85,6560,1],[7.25,6880,.84],[7.6,6800,.8],[7.9,6560,.98],[8.15,6440,.84],[8.4,6420,.8],[9,6420,.82],[9.2,6700,.95],[9.5,8300,1.1]]);
+const POSE=[[-1,'glide'],[1.45,'p0'],[2.1,'p1'],[2.65,'p2'],[3.1,'jump'],[3.8,'glide'],[4.6,'p3'],[5.05,'p4'],[5.75,'g0'],[6.15,'g1'],[6.5,'g2'],[6.85,'g3'],[7.25,'g4'],[7.65,'g5'],[8.05,'g6'],[8.85,'g7'],[9.5,null]];
+const ALT={glide:'Alysa Liu glides on one foot with both arms spread wide',p0:'Alysa Liu strides across the ice in a white dress',p1:'Alysa Liu leans on an edge, one arm thrown out',p2:'Alysa Liu pushes off with an arm straight up',jump:'Alysa Liu in mid-air, arms wrapped tight',p3:'Alysa Liu shields her eyes as she skates',p4:'Alysa Liu tips her head back, hand at her throat',g0:'Alysa Liu in a gold dress, seen from behind',g1:'Alysa Liu bends low with her arms swept back',g2:'Alysa Liu throws her arms up in a V',g3:'Alysa Liu grins with her hands crossed at her waist',g4:'Alysa Liu turns with one arm high',g5:'Alysa Liu on one knee, hand on the ice',g6:'Alysa Liu points straight up in her final pose',g7:'Alysa Liu laughing at the end of her program'};
+const lead={};for(const [,n] of POSE)if(n&&!lead[n])lead[n]=new Cut(n,{mir:true,alt:ALT[n]});
+const left=POSE.map(([b,n])=>n&&n!=='jump'&&b<6.8?new Cut(n+'-p'):null);       // the paper outline each pose leaves behind
+trails.push(new Trail(PATH,-.8,9.5,b=>b>3.1&&b<3.79));
+bursts.push({t:3.1,d:.42,X:3020,s:.95,n:34,p:.55,dir:-.5},{t:3.79,d:.55,X:3740,s:.92,n:90,p:1,dir:.35},{t:7.66,d:.4,X:6770,s:.86,n:44,p:.6,dir:-.5});
+function skater(t){
+  let i=POSE.length-1;while(i&&t<POSE[i][0])i--;const name=POSE[i][1],p=PATH(Math.max(0,t)),s=p[1],u=seg(t,3.1,3.8),k=L(1,.84),X=p[0]+(tall?0:clamp((525-W/2+400*fx)/fx,0,300)*(1-ease(seg(t,0,.6))));
+  const front=Math.round(s*100)+1;for(const n in lead)if(n!==name)lead[n].hide();
+  if(name)lead[name].stand(X,s,{k,lift:name==='jump'?4*u*(1-u)*L(300,250):0,rot:name==='jump'?mix(-.16,.18,u):0,z:front});
+  left.forEach((c,j)=>{if(!c)return;const born=POSE[j+1][0],age=t-born,[X,s]=PATH(born),x=px(X,s);
+    if(age<0||age>1.3||x<-500||x>W+500)return c.hide();const f=seg(age,.34,.62);c.stand(X,s,{k,sy:Math.max(.025,Math.cos(f*f*1.55)),z:Math.min(Math.round(s*100),front-1)})});
+}
+
+/* a letter or a mirror ball hung on a thread; it swings from the top */
+const hang=(c,x,y,k,rot,z,ay=.012)=>{g.strokeStyle='#fff';g.globalAlpha=.6;g.lineWidth=1.1;thread(x,-20,y+4);g.globalAlpha=1;c.put(x,y,k,{rot,ax:.5,ay,z,still:true})};
+const sway=(i,amp=.022,pace=1)=>Math.sin(now/900*pace+i*1.7)*amp;
+const wake=d=>d<-40?0:.34*Math.exp(-Math.max(0,d)/520)*Math.sin((d+40)/105);        // what a passing skater does to loose paper
+
+/* 0 — the name */
+act(-1,2.2,()=>{
+  const first=new Word('t','ALYSA'),last=new Word('t','LIU',{from:5,mir:true,ay:.985});
+  return t=>{const hx=px(PATH(Math.max(0,t))[0],1),s=.9;
+    first.fit(L(.72,.93));last.fit(L(.36,.93),{},L(9,H*.3/last.l[0].h));
+    first.l.forEach((c,i)=>{const x=px(L(0,-600),s)+L(W*.09,0)+first.x[i];hang(c,x,L(38,H*.07)+rnd(i+3)*24,first.k,sway(i)+wake(hx-x)*.7,34+i)});
+    last.l.forEach((c,i)=>{const x=px(L(0,-600),s)+L(W*.27,(B*.93-last.span)/2)+last.x[i],w=wake(hx-x);
+      if(tall)hang(c,x,H*.07+first.h+34,last.k,sway(i+5)+w*.6,40+i);else c.put(x,py(s),last.k,{rot:w,z:90,my:py(s)})});
+  }});
+
+/* 1 — short program */
+act(1.2,5.3,()=>{
+  const roof=new Cut('roof',{mir:true,ay:.985,alt:'The arched timber roof of an ice rink'}).dim(.36),w=new Word('p','PROMISE',{mir:true,ay:.985});
+  return t=>{const up=back(seg(t,1.3,1.75))*(1-ease(seg(t,4.7,5.1))),s=.3;
+    if(up>.01)roof.stand(3350,s,{k:Math.max(1.62*W/roof.w,L(H-225,H*.53+300)/roof.h)/s,sy:up,still:true});else roof.hide();
+    w.fit(L(.86,.93));w.l.forEach((c,i)=>{const x=px(L(2560,2490),.72)+w.x[i],p=back(seg(t,1.4+i*.05,1.7+i*.05));if(p<=.01)return c.hide();
+      if(tall)hang(c,x,mix(-w.h*1.3,H*.1,p),w.k,sway(i),72);else c.put(x,py(.72),w.k,{sy:p,z:72,my:py(.72),rot:(rnd(i)-.5)*.05})});
+  }});
+
+/* 2 — the jump, clean over a whole rink */
+act(2.85,4.3,()=>{
+  const c=new Cut('rink',{ax:.5,ay:.5,alt:'An ice rink seen from the rafters, two Zambonis at work'});
+  return t=>{const u=seg(t,2.9,4.15);c.put(mix(W*1.35,-W*.4,u),H*L(1,.93)-Math.sin(u*Math.PI)*H*.17,L(.54,.5),{z:90,rot:mix(.09,-.16,u)})}});
+
+/* 3 — free skate */
+const floorLight=pic('lights','',beams),wallLight=pic('lights','',flash);
+act(5.4,9.7,()=>{
+  const one=new Word('m','MACARTHUR'),two=new Word('m','PARK',{from:9}),ball=new Cut('ball',{ay:0,alt:'A mirror ball'}),small=new Cut('ball2',{ay:0});
+  return t=>{
+    one.fit(.94);tall?two.fit(.94):two.fit(1,{},one.k);const away=ease(seg(t,7.35,7.75))*H*.62,mid=px(6420,.25);
+    const gone=t>7.76;one.l.forEach((c,i)=>{if(gone)return c.hide();const p=back(seg(t,5.5+i*.035,5.95+i*.035));hang(c,mid+one.x[i],mix(-one.h*1.4,L(34,H*.07),p)+rnd(i)*16-away,one.k,sway(i,.05,1.4),12)});
+    two.l.forEach((c,i)=>{if(gone)return c.hide();const p=back(seg(t,5.8+i*.05,6.2+i*.05));hang(c,mid+L(B*.47-two.k*two.l.reduce((q,l)=>q+l.w*.93,0)/2,0)+two.x[i],mix(-two.h*2.4,L(34,H*.07)+one.h+L(30,34),p)-away*1.4,two.k,sway(i+4,.05,1.3),13)});
+    const d=back(seg(t,7.45,8))*(1-ease(seg(t,9.05,9.35))),k=L(.8,.62),r=ball.h*k,top=tip()+L(169,4)-r;
+    if(d>.001)hang(ball,W/2+L(118,52)+(6475-cam.x)*.3,mix(-r*1.2,top,d),k,sway(1,.05,.8),30,.004);else ball.hide();
+    const e=back(seg(t,7.6,8.15))*(1-ease(seg(t,9.05,9.3))),m=small.h*L(.55,.42);
+    if(e>.001)hang(small,W*L(.17,.16)+(6475-cam.x)*.2,mix(-m*1.3,H*L(.13,.12),e),L(.55,.42),sway(3,.06,.9),14,.006);else small.hide();
+  }});
+const tip=()=>hy+EYE*.82-lead.g6.h*L(1,.84)*.8;                 // where her finger ends in the final pose
+function lights(t){
+  const on=seg(t,5.9,6.4)*(1-seg(t,9,9.3)),f=floorLight.style;f.visibility=on>0?'visible':'hidden';
+  if(on>0){f.opacity=(.85*on).toFixed(2);beams.style.perspective=900*U+'px';beams.style.perspectiveOrigin=`50% ${(hy+cam.y)*U}px`;f.transform=`translate(-50%,-50%) translate3d(${(6450-cam.x)*fx*.8*U}px,${(hy+cam.y+EYE*.95-H/2)*U}px,0) rotateX(80deg) rotate(${(now/9000+t*.5).toFixed(4)}rad) scale(${2.3*W/1067})`}
+  const w=seg(t,7.95,8.25)*(1-seg(t,8.95,9.2)),q=wallLight.style;flash.style.display=w>0?'block':'none';q.visibility=w>0?'visible':'hidden';
+  if(w>0)q.transform=`translate(-50%,-50%) translate3d(${L(118,52)*U}px,${(tip()+L(-41,-158)-H/2)*U}px,0) rotate(${(-now/7000).toFixed(4)}rad) scale(${(mix(.3,L(1.5,1.35),out(w))*Math.max(W,H)/1067).toFixed(4)})`;
+}
+
+/* a pair of empty skates carries the line on from here */
+const eight=(X,Z,r,q)=>{const p=q%2,h=p<1?p*6.283:(p-1)*6.283;return p<1?[X+r-r*Math.cos(h),F/(Z-r*Math.sin(h))]:[X-r+r*Math.cos(h),F/(Z-r*Math.sin(h))]};
+const lead1=curve([[9,6500,.9],[9.35,8330,.9],[9.47,8890,.86],[9.55,8950,.98]]),lead2=curve([[10.45,8950,.98],[10.49,8975,1.08],[10.6,9250,1.3],[10.75,10020,1.02],[10.87,10430,.88],[10.95,10500,1.02]]),lead3=curve([[11.8,10500,1.02],[11.85,10530,1.12],[12,10900,1.25],[12.35,11700,.8],[12.8,12250,.62],[13.3,12760,.92],[13.8,13300,.66],[14.3,14500,.9]]);
+const SKATES=b=>b<9.55?lead1(b):b<10.45?eight(8950,F/.98,330,(b-9.55)/.45):b<10.95?lead2(b):b<11.8?eight(10500,F/1.02,300,(b-10.95)/.85):lead3(b);
+trails.push(new Trail(SKATES,9,14.3));
+act(9.15,14.3,()=>{const c=new Cut('skates',{mir:true,alt:'A pair of empty white skates'});
+  return t=>{const [X,s]=SKATES(t),[X2,s2]=SKATES(t+.02),dx=(X2-X)*s,dz=(s2-s)*900,turn=dx/Math.hypot(dx,dz*.5+.001);c.stand(X,s,{k:L(.44,.4),sx:Math.abs(turn)<.3?(turn<0?-.3:.3):turn,z:Math.round(s*100)+2})}});
+
+/* 4 — two cats */
+act(9.2,11,()=>{
+  const wall=new Cut('boards',{mir:true,ay:.97,alt:'Rink boards'}),cat=new Cut('sesame',{ax:.52,ay:0,alt:'A black cat with bright eyes peers over the rink boards'}),w=new Word('s','SESAME',{ay:.975});
+  const peek=curve([[9.2,.04],[9.5,.1],[9.72,1],[9.86,1],[9.92,.02],[10.08,.05],[10.25,.72],[10.42,.72],[10.48,0],[11,0]]);
+  return t=>{const s=.8,x=px(8950,s),y=py(s),q=L(.95,1.2)*B/wall.w,top=y-wall.h*q*.9,[r]=peek(t),k=L(Math.min(1,W/1700),.72),hop=[9.9,10.46].reduce((m,b)=>m+Math.sin(seg(t,b,b+.16)*Math.PI)*26,0);
+    wall.put(x,y,q,{z:80,my:y,still:true});
+    const show=mix(26,L(330,250),r)*L(k,1),yy=top-show;cat.put(x-L(B*.047,0),yy,k,{z:78,rot:mix(.05,-.03,r)});cat.e.style.clipPath=`inset(0 0 ${clamp(100-(top+60-yy)/(cat.h*k)*100,0,100).toFixed(1)}% 0)`;
+    w.fit(L(.93,.93),tall?{}:{3:1.02});w.l.forEach((c,i)=>{const lx=x+w.x[i];if(tall)hang(c,lx,H*.09-hop*.5,w.k,sway(i,.02)+(i<3?-1:1)*hop*.002,60);else c.put(lx,top+8-hop*(1+rnd(i)),w.k,{z:79,rot:(rnd(i+9)-.5)*.07+(i<3?-1:1)*hop*.003})});
+  }});
+act(10.35,12.6,()=>{
+  const cat=new Cut('chiapaw',{mir:true,ax:.42,ay:.985,alt:'A tabby cat on her hind legs, one paw out'}),w=new Word('c','CHIA',{mir:true,ay:.985}),big=new Cut('chiaself',{ax:0,ay:1,alt:'A tabby cat leans right into the camera'});
+  return t=>{const s=.98,x=px(10500,s),y=py(s),k=L(1.02*Math.min(1,W/1500),1.2),hit=seg(t,11.14,11.22),swat=Math.sin(seg(t,11,11.14)*Math.PI/2)*-.07+hit*.17-seg(t,11.25,11.5)*.1;
+    cat.stand(10500+L(-B*.31,-B*.02)/fx,L(s,.86),{k,rot:swat});
+    w.fit(L(.55,.94));w.l.forEach((c,i)=>{const f=seg(t,11.2+i*.055,11.36+i*.055),b=f<1?f*f:1-.12*Math.sin(seg(t,11.36+i*.055,11.5+i*.055)*Math.PI);
+      const lean=b*L(i==3?.42:.36,.2),wx=c.w*w.k;c.put(x+L(B*.1,0)+w.x[i]+wx*.4,y,w.k,{ax:.9,rot:lean,z:L(97,99),my:y})});
+    const up=out(seg(t,11.62,11.86))*(1-ease(seg(t,12.12,12.45))),K=L(1.24*Math.min(1,W/1500),.98);
+    if(up>0)big.put(-2,H+mix(big.h*K,6,up),K,{z:200,rot:mix(.12,0,up)});else big.hide();
+  }});
+
+/* 5 — Oakland, folded up like a pop-up book */
+act(12,14.8,()=>{
+  const line=new Cut('skyline',{mir:true,ay:1,alt:'Downtown Oakland across Lake Merritt'}),hall=new Cut('hall',{mir:true,ay:.985,alt:'Oakland City Hall in 1917'}),trib=new Cut('tribune',{mir:true,ay:1,alt:'The Tribune Tower'}),fox=new Cut('fox',{mir:true,ay:.985,alt:'The Fox Oakland sign'}),crane=new Cut('crane',{mir:true,ay:1,alt:'A Port of Oakland crane'}),bird=new Cut('heron',{mir:true,alt:'A black-crowned night heron, Oakland’s official bird'}),w=new Word('o','OAKLAND',{mir:true,ay:.985});
+  return t=>{const C=12620,m=L(1,Math.min(1,H/1386)),down=1-ease(seg(t,14.08,14.38)),up=(b,d=.3)=>back(seg(t,b,b+d))*down,at=(c,o,s,h,b)=>{const p=up(b);if(p<=.01)return c.hide();c.put(px(C,s)+o*B,py(s),h*m/c.h,{sy:p,z:Math.round(s*100),my:py(s),still:true})};
+    at(line,0,.34,L(235,170),12.02);at(crane,L(.29,.2),.44,L(430,300),12.36);at(trib,L(-.335,-.3),.5,L(640,690),12.28);at(hall,L(-.13,.02),.47,L(560,600),12.2);at(fox,L(.085,.34),.56,L(600,650),12.44);
+    w.fit(L(.86,.95));w.l.forEach((c,i)=>{const s=.95,b=12.62+((i*3)%7)*.075,f=seg(t,b,b+.26),land=1-f*f,q=seg(t,b+.26,b+.42),y=py(s)-land*H*1.05-Math.sin(q*Math.PI)*16*(1-q),x=px(C,s)+w.x[i],sy=down;if(f<=0||sy<=.02)return c.hide();if(tall)return hang(c,W/2+w.x[i]-(cam.x-C)*fx*.9,mix(-w.h*1.4,H*.06,back(f))-(1-down)*H*.3,w.k,sway(i),95);
+      const e=seg(t,b+.45,b+.8);if(e<1){g.strokeStyle='#fff';g.lineWidth=1.6;const ty=y-w.h-e*H,hw=c.w*w.k*.3;g.beginPath();g.moveTo(x-hw,-10);g.lineTo(x-hw,ty+8);g.moveTo(x+hw,-10);g.lineTo(x+hw,ty+8);g.stroke()}
+      c.put(x,y,w.k,{sy,z:95,my:py(s)+land*H*1.05,rot:(rnd(i+2)-.5)*.05*(1-land)})});
+    const u=seg(t,12.95,14.4),h=L(.86,.7),step=Math.floor(u*22);if(u>0&&u<1)bird.stand(C+mix(L(.62,.75),L(.02,-.8),u)*W/fx,1.16,{k:h,rot:step%2?.05:-.04,lift:step%2?7:0});else bird.hide();
+  }});
+
+/* 6 — Milan */
+const COME=curve([[14.39,14560,.42],[14.6,14850,.58],[14.85,15260,.98],[15.1,16100,1.55]]);
+trails.push(new Trail(COME,14.39,15.1));
+act(14.39,18,()=>{
+  const come=new Cut('prac',{mir:true,alt:'Alysa Liu lunges toward the camera at practice in Milan'}),ring=new Cut('ring',{ay:1,alt:'Alysa Liu bends back with her arms in a ring above her head'}),flag=new Cut('flag',{ax:.51,ay:1,alt:'Alysa Liu grinning, the American flag spread behind her and a gold medal round her neck'}),silly=new Cut('tongue',{ax:1,ay:1,alt:'Alysa Liu sticks out her tongue and holds up her gold medal'}),bite=new Cut('bite',{ax:0,ay:1,alt:'Alysa Liu, wrapped in the flag, bites her gold medal'}),w=new Word('g','GOLD');
+  return t=>{const [X,s]=COME(t);if(t<15.1)come.stand(X,s,{k:L(1,.84)});else come.hide();
+    const rise=(c,x,k,b,e,o={})=>{const u=back(seg(t,b,b+.28))*(1-ease(seg(t,e,e+.24)));if(u<=.005)return c.hide();const {up=0,...rest}=o;c.put(x,H-up+mix(c.h*k*1.05+up,2,u),k,rest)};
+    w.fit(.92,tall?{}:{2:.95});w.l.forEach((c,i)=>{const p=back(seg(t,14.95+i*.05,15.3+i*.05)),a=ease(seg(t,L(15.55,16.95),L(15.85,17.25)));if(p<=0||a>=1)return c.hide();hang(c,W/2+w.x[i],mix(-w.h*1.3,L(H*.17,H*.1),p)-a*H*.9,w.k,sway(i,.03,1.2),40)});
+    const q=Math.min(1,W/1500),d=Math.min(1,W/1778),m=Math.min(1,H/1386);
+    rise(ring,W*L(.5,.5),L(1.12,.86),15,15.6,{z:60});rise(flag,W*.51,L(1.12*q,.98),15.62,16.2,{z:70});
+    rise(silly,L(W+4,W*.52+(W-640)*.6),L(.98*d,.84*m),16.3,99,{z:72,...(tall?{ax:.4,up:Math.max(300*m,624-431*m)}:{})});rise(bite,L(-3,-60),L(1.02*d,.7),16.42,99,{z:74});
+  }});
+const party=t=>seg(t,15.05,15.4)*(1-seg(t,17.4,17.8));
+
+/* 7 — the machine that wipes it all away */
+act(16.9,19,()=>{
+  const c=new Cut('zam',{to:front,ax:.5,alt:'Frank Zamboni’s ice resurfacer, a tank and a blade bolted to a Jeep'});
+  return t=>{const u=seg(t,17,17.92),x=mix(-.45*W,1.55*W+500,u),k=L(1.08,.72);sheet.style.display=u>0?'block':'none';
+    if(u<=0||u>=1)c.hide();else c.put(x,py(1.16)+Math.abs(Math.sin(t*60))*3,k,{z:1});
+    sheet.style.transform=`translate3d(${((x-c.w*k*.36)*U).toFixed(1)}px,0,0) translateX(-100%)`}});
+
+/* ------------------------------------------------------------------ confetti: the dots punched out of every picture on this page */
+function confetti(){const p=party(t);if(p<=0)return;const n=Math.round(L(150,80)*p);a.lineWidth=1.2;a.strokeStyle='#000';
+  for(let i=0;i<n;i++){const v=.05+rnd(i)*.07,y=((rnd(i+.21)+now/1000*v)%1.15-.08)*H,x=rnd(i+.43)*W+Math.sin(now/700+i)*22,r=4+rnd(i+.6)*8,f=Math.abs(Math.cos(now/330*(.5+rnd(i+.8))+i));
+    a.beginPath();a.ellipse(x,y,r,Math.max(1,r*f),rnd(i+.9)*3+now/2600,0,6.3);a.fill();a.stroke()}}
+
+/* ------------------------------------------------------------------ running it */
+const says=[...document.querySelectorAll('.say[data-on]')].map(e=>({e,r:e.dataset.on.split(',').map(Number),on:false}));
+const STOPS=[0,2.45,3.45,4.2,5.2,6.75,8.5,9.8,11.45,11.98,13.75,15.45,16,16.85,18];
+function draw(){
+  [cam.x,cam.z,cam.y]=CAM(clamp(t,0,18));
+  drawIce();for(const A of acts){if(t>=A.from&&t<=A.to){A.live=true;A.draw(t)}else if(A.live){A.live=false;A.cuts.forEach(c=>c.hide())}}
+  skater(t);for(const r of trails)r.draw(t);lights(t);drawAir();confetti();
+  for(const s of says){const on=t>=s.r[0]&&t<=s.r[1];if(on!==s.on){s.on=on;s.e.classList.toggle('on',on)}}
+}
+function size(){
+  vw=stage.clientWidth;vh=stage.clientHeight;const r=vw/vh;tall=r<.95;U=tall?Math.min(vw/640,vh/1100):Math.min(vh/1000,vw/1250);W=vw/U;H=vh/U;B=Math.min(W,1850);hy=tall?H*.53:H-530;fx=clamp(W/1778,.5,1.2);
+  const d=Math.min(devicePixelRatio||1,tall?2:1.6);for(const c of[g,a]){c.canvas.width=Math.round(vw*d);c.canvas.height=Math.round(vh*d);c.k=U*d}
+  for(const c of cuts)c.size();const s=Math.round((1.6*W+620)*U);sheet.style.width=s+'px';floorLight.style.width=wallLight.style.width=1067*U+'px';dirty=true;
+}
+let dirty=true,last=0,lt=-9,lk=-1;
+const swinging=t=>t<2||(t>5.4&&t<9.7)||(t>9.2&&t<10.6&&tall)||(t>14.9&&t<17.9);
+function frame(ms){
+  requestAnimationFrame(frame);const goal=clamp(scrollY/vh,0,END+1);if(scrollY>film.offsetHeight)return;
+  if(calm.matches){let i=STOPS.length-1;while(i&&goal<STOPS[i]-.3)i--;t=STOPS[i];now=4000;tick=0}
+  else{const dt=Math.min(60,ms-last);t+=(goal-t)*(1-Math.exp(-dt/95));if(Math.abs(goal-t)<.0005)t=goal;now=ms;tick=Math.floor(ms/170)}
+  last=ms;if(!dirty&&t===lt&&tick===lk&&(calm.matches||!swinging(t)))return;lt=t;lk=tick;dirty=false;draw();
+}
+{ // the torn edge of the clean sheet
+  const p=['0 0'];for(let i=0;i<=26;i++)p.push(`calc(100% - ${(rnd(i)*26+(i%2)*10).toFixed(1)}px) ${(i/26*100).toFixed(1)}%`);p.push('0 100%');sheet.style.clipPath=`polygon(${p.join(',')})`;sheet.style.right='auto'}
+addEventListener('resize',size);size();t=clamp(scrollY/vh,0,END+1);
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')||scrollY>film.offsetHeight-vh*.5&&e.key==='ArrowRight')return;
+  const at=scrollY/vh,to=e.key==='ArrowRight'?STOPS.find(s=>s>at+.12):[...STOPS].reverse().find(s=>s<at-.12);if(to==null)return;e.preventDefault();scrollTo({top:to*vh,behavior:calm.matches?'auto':'smooth'})});
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
