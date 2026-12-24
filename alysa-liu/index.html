@@ -41,13 +41,13 @@ body{background:#000;color:#fff;font:500 1rem/1.5 "Libre Franklin","Franklin Got
 .say q{font-style:italic}
 .say small{font-size:clamp(.82rem,.62rem + .36vw,.98rem);font-weight:500}
 @media (hover:none) and (pointer:coarse){.keys{display:none}}
-.say[data-at^=l]{left:max(20px,4vw)}
-.say[data-at^=r]{left:auto;right:max(20px,4vw);align-items:flex-end}
-.say[data-at$=b]{top:auto;bottom:calc(var(--safe) + max(20px,4.5vh))}
-.say[data-at$=t]{top:max(20px,6vh)}
-@media (max-aspect-ratio:95/100){.say[data-at]{left:16px;right:16px;top:auto;bottom:calc(var(--safe) + 22px);align-items:flex-start;max-width:none}}
+.say[data-at^=l]{left:max(20px,4vw,12px + env(safe-area-inset-left,0px))}
+.say[data-at^=r]{left:auto;right:max(20px,4vw,12px + env(safe-area-inset-right,0px));align-items:flex-end}
+.say[data-at$=b]{top:auto;bottom:calc(var(--safe) + max(20px,4.5vh,8px + env(safe-area-inset-bottom,0px)))}
+.say[data-at$=t]{top:max(20px,6vh,12px + env(safe-area-inset-top,0px))}
+@media (max-aspect-ratio:95/100){.say[data-at]{left:16px;right:16px;top:auto;bottom:calc(var(--safe) + max(22px,8px + env(safe-area-inset-bottom,0px)));align-items:flex-start;max-width:none}}
 
-#credits{background:#fff;color:#000;padding:clamp(3rem,9vh,7rem) max(20px,4vw) 3rem}
+#credits{background:#fff;color:#000;padding:clamp(3rem,9vh,7rem) max(20px,4vw,8px + env(safe-area-inset-right,0px)) max(3rem,1rem + env(safe-area-inset-bottom,0px)) max(20px,4vw,8px + env(safe-area-inset-left,0px))}
 #credits a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 #credits a:hover{background:#000;color:#fff;text-decoration-color:transparent}
 a:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff}
