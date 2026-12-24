@@ -73,3 +73,7 @@ This is an unofficial fan page. It is not connected with Alysa Liu, any skating 
 The cats are stand-ins, not Alysa Liu’s own.
 
 Files that start with `abc-` are the letters. Files that end in `-p` are plain white outlines of the cut-outs with the same name.
+
+## Style
+
+The visual style of this page is inspired by [Longshot Features](https://longshotfeatures.com/). This page is not connected with Longshot Features.
